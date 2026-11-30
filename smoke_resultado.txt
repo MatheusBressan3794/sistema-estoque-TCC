@@ -1,0 +1,20 @@
+✓ Login OK como 'Merendeira'
+
+MÉTODO ROTA                             ESP  OBT    RESULTADO
+----------------------------------------------------------------------
+GET    /                                200  200    ✓
+GET    /login/                          200  200    ✓
+GET    /cadastro/                       200  200    ✓
+GET    /password_reset/                 200  200    ✓
+GET    /dashboard/                      200  200    ✓
+GET    /alimentos/                      200  200    ✓
+GET    /alimentos/criar/                200  200    ✓
+GET    /movimentacao/                   200  200    ✓
+GET    /relatorios/                     200  200    ✓
+GET    /relatorios/entradas/            200  200    ✓
+GET    /relatorios/saidas/              200  200    ✓
+GET    /relatorios/entradas/pdf/        200  200    ✓
+GET    /auditoria/                      302  302    ✓
+GET    /contas/aprovar/                 302  302    ✓
+
+Total: 14 rotas | 0 falha(s)

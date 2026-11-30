@@ -1,0 +1,144 @@
+Found 87 test(s).
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+?[36;1mOperations to perform:?[0m
+?[1m  Synchronize unmigrated apps: ?[0manymail, messages, staticfiles
+?[1m  Apply all migrations: ?[0madmin, alimentos, auth, contenttypes, sessions
+?[36;1mSynchronizing apps without migrations:?[0m
+  Creating tables...
+    Running deferred SQL...
+?[36;1mRunning migrations:?[0m
+  Applying contenttypes.0001_initial...?[32;1m OK?[0m
+  Applying auth.0001_initial...?[32;1m OK?[0m
+  Applying admin.0001_initial...?[32;1m OK?[0m
+  Applying admin.0002_logentry_remove_auto_add...?[32;1m OK?[0m
+  Applying admin.0003_logentry_add_action_flag_choices...?[32;1m OK?[0m
+  Applying alimentos.0001_initial...?[32;1m OK?[0m
+  Applying contenttypes.0002_remove_content_type_name...?[32;1m OK?[0m
+  Applying auth.0002_alter_permission_name_max_length...?[32;1m OK?[0m
+  Applying auth.0003_alter_user_email_max_length...?[32;1m OK?[0m
+  Applying auth.0004_alter_user_username_opts...?[32;1m OK?[0m
+  Applying auth.0005_alter_user_last_login_null...?[32;1m OK?[0m
+  Applying auth.0006_require_contenttypes_0002...?[32;1m OK?[0m
+  Applying auth.0007_alter_validators_add_error_messages...?[32;1m OK?[0m
+  Applying auth.0008_alter_user_username_max_length...?[32;1m OK?[0m
+  Applying auth.0009_alter_user_last_name_max_length...?[32;1m OK?[0m
+  Applying auth.0010_alter_group_name_max_length...?[32;1m OK?[0m
+  Applying auth.0011_update_proxy_permissions...?[32;1m OK?[0m
+  Applying auth.0012_alter_user_first_name_max_length...?[32;1m OK?[0m
+  Applying sessions.0001_initial...?[32;1m OK?[0m
+System check identified no issues (0 silenced).
+test_view_renderiza (alimentos.tests.AlertaEstoqueMinimoViewTest.test_view_renderiza) ... ok
+test_form_valido (alimentos.tests.AlimentoFormTest.test_form_valido) ... ok
+test_quantidade_embalagem_negativa (alimentos.tests.AlimentoFormTest.test_quantidade_embalagem_negativa) ... ok
+test_quantidade_minima_negativa (alimentos.tests.AlimentoFormTest.test_quantidade_minima_negativa) ... ok
+test_quantidade_total_sem_lotes_retorna_zero (alimentos.tests.AlimentoModelTest.test_quantidade_total_sem_lotes_retorna_zero)
+... ok
+test_quantidade_total_soma_lotes (alimentos.tests.AlimentoModelTest.test_quantidade_total_soma_lotes) ... ok
+test_str_retorna_nome (alimentos.tests.AlimentoModelTest.test_str_retorna_nome) ... ok
+test_aprova (alimentos.tests.AprovarContaViewTest.test_aprova) ... C:\Users\Usuário\Documents\matheus\TCC\sistema-estoque-TCC\venv\Lib\site-packages\django\core\handlers\base.py:61: UserWarning: No directory at: C:\Users\Usuário\Documents\matheus\TCC\sistema-estoque-TCC\staticfiles\
+  mw_instance = middleware(adapted_handler)
+ok
+test_coordenadora_ve_pendentes (alimentos.tests.AprovarContasViewTest.test_coordenadora_ve_pendentes) ... ok
+test_nao_coordenadora_recebe_redirect (alimentos.tests.AprovarContasViewTest.test_nao_coordenadora_recebe_redirect) ... ok
+test_ativacao_valida (alimentos.tests.AtivarContaViewTest.test_ativacao_valida) ... ok
+test_token_invalido (alimentos.tests.AtivarContaViewTest.test_token_invalido) ... ok
+test_uid_invalido (alimentos.tests.AtivarContaViewTest.test_uid_invalido) ... ok
+test_get_form (alimentos.tests.AtualizarAlimentoViewTest.test_get_form) ... ok
+test_post_atualiza_e_loga (alimentos.tests.AtualizarAlimentoViewTest.test_post_atualiza_e_loga) ... ok
+test_get (alimentos.tests.CadastroViewTest.test_get) ... ok
+test_post_cria_usuario_inativo_e_envia_email (alimentos.tests.CadastroViewTest.test_post_cria_usuario_inativo_e_envia_email) ... ok
+test_campos_obrigatorios_do_lote (alimentos.tests.CriarAlimentoFormTest.test_campos_obrigatorios_do_lote) ... ok
+test_form_valido (alimentos.tests.CriarAlimentoFormTest.test_form_valido) ... ok
+test_get_form (alimentos.tests.CriarAlimentoViewTest.test_get_form) ... ok
+test_post_cria_alimento_lote_e_movimentacao (alimentos.tests.CriarAlimentoViewTest.test_post_cria_alimento_lote_e_movimentacao) ... ok
+test_post_invalido_nao_cria (alimentos.tests.CriarAlimentoViewTest.test_post_invalido_nao_cria) ... ok
+test_email_duplicado_case_insensitive (alimentos.tests.CriarContaFormTest.test_email_duplicado_case_insensitive) ... ok
+test_form_valido_e_cria_perfil (alimentos.tests.CriarContaFormTest.test_form_valido_e_cria_perfil) ... ok
+test_alimentos_faltantes_aparecem (alimentos.tests.DashboardViewTest.test_alimentos_faltantes_aparecem) ... ok
+test_dashboard_carrega (alimentos.tests.DashboardViewTest.test_dashboard_carrega) ... ok
+test_requer_login (alimentos.tests.DashboardViewTest.test_requer_login) ... ok
+test_get_mostra_confirmacao (alimentos.tests.DeletarAlimentoViewTest.test_get_mostra_confirmacao) ... ok
+test_post_com_lotes_nao_exclui (alimentos.tests.DeletarAlimentoViewTest.test_post_com_lotes_nao_exclui) ... ok
+test_post_sem_lotes_exclui (alimentos.tests.DeletarAlimentoViewTest.test_post_sem_lotes_exclui) ... ok
+test_404 (alimentos.tests.DetalhesAlimentoViewTest.test_404) ... ok
+test_renderiza_detalhes (alimentos.tests.DetalhesAlimentoViewTest.test_renderiza_detalhes) ... ok
+test_aumento_cria_entrada (alimentos.tests.EditarLoteViewTest.test_aumento_cria_entrada) ... ok
+test_get_form (alimentos.tests.EditarLoteViewTest.test_get_form) ... ok
+test_log_registrado (alimentos.tests.EditarLoteViewTest.test_log_registrado) ... ok
+test_reducao_cria_saida (alimentos.tests.EditarLoteViewTest.test_reducao_cria_saida) ... ok
+test_sem_diferenca_nao_cria_movimentacao (alimentos.tests.EditarLoteViewTest.test_sem_diferenca_nao_cria_movimentacao) ... ok
+test_exclui_outro (alimentos.tests.ExcluirContaViewTest.test_exclui_outro) ... ok
+test_nao_pode_excluir_a_si_mesmo (alimentos.tests.ExcluirContaViewTest.test_nao_pode_excluir_a_si_mesmo) ... ok
+test_exporta_pdf_entradas (alimentos.tests.ExportarPDFViewTest.test_exporta_pdf_entradas) ... ok
+test_tipo_invalido_404 (alimentos.tests.ExportarPDFViewTest.test_tipo_invalido_404) ... ok
+test_inicio_aberto (alimentos.tests.InicioViewTest.test_inicio_aberto) ... ok
+test_busca_por_nome (alimentos.tests.ListarAlimentosViewTest.test_busca_por_nome) ... ok
+test_lista_com_estoque_calculado (alimentos.tests.ListarAlimentosViewTest.test_lista_com_estoque_calculado) ... ok
+test_requer_login (alimentos.tests.ListarAlimentosViewTest.test_requer_login) ... ok
+test_str_contem_usuario_e_acao (alimentos.tests.LogAtividadeModelTest.test_str_contem_usuario_e_acao) ... ok
+test_login_registra_log (alimentos.tests.LoginSignalTest.test_login_registra_log) ... ok
+test_get_retorna_form (alimentos.tests.LoginViewTest.test_get_retorna_form) ... ok
+test_login_coordenadora_redireciona_aprovacao (alimentos.tests.LoginViewTest.test_login_coordenadora_redireciona_aprovacao) ... ok
+test_login_inativo_aguardando_aprovacao (alimentos.tests.LoginViewTest.test_login_inativo_aguardando_aprovacao) ... ok
+test_login_inativo_sem_email_verificado (alimentos.tests.LoginViewTest.test_login_inativo_sem_email_verificado) ... ok
+test_login_invalido_mostra_erro (alimentos.tests.LoginViewTest.test_login_invalido_mostra_erro) ... ok
+test_login_valido_redireciona_dashboard (alimentos.tests.LoginViewTest.test_login_valido_redireciona_dashboard) ... ok
+test_logout_redireciona_login (alimentos.tests.LogoutViewTest.test_logout_redireciona_login) ... ok
+test_quantidade_negativa (alimentos.tests.LoteFormTest.test_quantidade_negativa) ... ok
+test_str (alimentos.tests.LoteModelTest.test_str) ... ok
+test_entrada_em_lote_existente (alimentos.tests.MovimentacaoEstoqueViewTest.test_entrada_em_lote_existente) ... ok
+test_entrada_novo_lote (alimentos.tests.MovimentacaoEstoqueViewTest.test_entrada_novo_lote) ... ok
+test_entrada_novo_lote_ja_existente_soma (alimentos.tests.MovimentacaoEstoqueViewTest.test_entrada_novo_lote_ja_existente_soma) ... ok
+test_get_form (alimentos.tests.MovimentacaoEstoqueViewTest.test_get_form) ... ok
+test_saida_quantidade_insuficiente (alimentos.tests.MovimentacaoEstoqueViewTest.test_saida_quantidade_insuficiente) ... ok
+test_saida_sucesso (alimentos.tests.MovimentacaoEstoqueViewTest.test_saida_sucesso) ... ok
+test_entrada_com_lote_e_novo_lote (alimentos.tests.MovimentacaoFormTest.test_entrada_com_lote_e_novo_lote) ... ok
+test_entrada_lote_de_outro_alimento (alimentos.tests.MovimentacaoFormTest.test_entrada_lote_de_outro_alimento) ... ok
+test_entrada_novo_lote_ja_existente_dispensa_validade (alimentos.tests.MovimentacaoFormTest.test_entrada_novo_lote_ja_existente_dispensa_validade) ... ok
+test_entrada_novo_lote_sem_validade (alimentos.tests.MovimentacaoFormTest.test_entrada_novo_lote_sem_validade) ... ok
+test_entrada_novo_lote_valido (alimentos.tests.MovimentacaoFormTest.test_entrada_novo_lote_valido) ... ok
+test_entrada_sem_lote_nem_novo (alimentos.tests.MovimentacaoFormTest.test_entrada_sem_lote_nem_novo) ... ok
+test_saida_lote_de_outro_alimento (alimentos.tests.MovimentacaoFormTest.test_saida_lote_de_outro_alimento) ... ok
+test_saida_sem_lote (alimentos.tests.MovimentacaoFormTest.test_saida_sem_lote) ... ok
+test_saida_valida (alimentos.tests.MovimentacaoFormTest.test_saida_valida) ... ok
+test_tipo_ou_alimento_invalido_nao_quebra_clean (alimentos.tests.MovimentacaoFormTest.test_tipo_ou_alimento_invalido_nao_quebra_clean) ... ok
+test_str (alimentos.tests.MovimentacaoModelTest.test_str) ... ok
+test_str (alimentos.tests.PerfilModelTest.test_str) ... ok
+test_lista_alimentos_faltantes (alimentos.tests.ProdutosEmFaltaViewTest.test_lista_alimentos_faltantes) ... ok
+test_promove (alimentos.tests.PromoverAdminViewTest.test_promove) ... ok
+test_nao_pode_rebaixar_a_si_mesmo (alimentos.tests.RebaixarAdminViewTest.test_nao_pode_rebaixar_a_si_mesmo) ... ok
+test_rebaixa (alimentos.tests.RebaixarAdminViewTest.test_rebaixa) ... ok
+test_recusa_e_exclui (alimentos.tests.RecusarContaViewTest.test_recusa_e_exclui) ... ok
+test_entradas (alimentos.tests.RelatorioMovimentacoesViewTest.test_entradas) ... ok
+test_saidas (alimentos.tests.RelatorioMovimentacoesViewTest.test_saidas) ... ok
+test_tipo_invalido_404 (alimentos.tests.RelatorioMovimentacoesViewTest.test_tipo_invalido_404) ... ok
+test_relatorios_renderiza (alimentos.tests.RelatoriosViewTest.test_relatorios_renderiza) ... ok
+test_relatorios_requer_login (alimentos.tests.RelatoriosViewTest.test_relatorios_requer_login) ... ok
+test_nao_superuser_nao_acessa (alimentos.tests.TelaAuditoriaViewTest.test_nao_superuser_nao_acessa) ... ok
+test_superuser_acessa (alimentos.tests.TelaAuditoriaViewTest.test_superuser_acessa) ... ok
+test_visitante_redireciona_para_login (alimentos.tests.TelaAuditoriaViewTest.test_visitante_redireciona_para_login) ... ok
+
+----------------------------------------------------------------------
+Ran 87 tests in 161.198s
+
+OK
+
+
+
+Name                                               Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------
+alimentos\__init__.py                                  0      0   100%
+alimentos\admin.py                                     6      0   100%
+alimentos\apps.py                                      4      0   100%
+alimentos\forms.py                                    99      0   100%
+alimentos\management\__init__.py                       0      0   100%
+alimentos\management\commands\__init__.py              0      0   100%
+alimentos\management\commands\popular_escolas.py      12     12     0%   1-35
+alimentos\migrations\0001_initial.py                   8      0   100%
+alimentos\migrations\__init__.py                       0      0   100%
+alimentos\models.py                                   47      0   100%
+alimentos\tests.py                                   597      1    99%   43
+alimentos\urls.py                                      4      0   100%
+alimentos\views.py                                   363     16    96%   103, 211-213, 381-382, 456-457, 461-462, 500-501, 505-506, 549, 559
+--------------------------------------------------------------------------------
+TOTAL                                               1140     29    97%
