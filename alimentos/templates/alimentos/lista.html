@@ -18,10 +18,12 @@
     </p>
 </div>
 
-<a href="{% url 'criar_alimento' %}" class="btn btn-primary-custom">
-    <i class="bi bi-plus-lg"></i>
-    Cadastrar alimento
-</a>
+{% if not request.user.is_superuser and not request.user.is_staff %}
+    <a href="{% url 'criar_alimento' %}" class="btn btn-primary-custom">
+        <i class="bi bi-plus-lg"></i>
+        Cadastrar alimento
+    </a>
+{% endif %}
 
 </section>
 
@@ -69,7 +71,9 @@
                 <th>Conteúdo</th>
                 <th>Qtd. Total</th>
                 <th>Tipo de uso</th>
-                <th class="text-end">Ações</th>
+                {% if not request.user.is_superuser and not request.user.is_staff %}
+                    <th class="text-end">Ações</th>
+                {% endif %}
             </tr>
 
         </thead>
@@ -124,18 +128,20 @@
                 </td>
 
 
-                <!-- Ações -->
-                <td class="text-end">
+                <!-- Ações (apenas para Cozinheira / usuários comuns) -->
+                {% if not request.user.is_superuser and not request.user.is_staff %}
+                    <td class="text-end">
 
-                    <a
-                        class="table-action"
-                        href="{% url 'atualizar_alimento' alimento.id %}"
-                        aria-label="Editar {{ alimento.nome }}"
-                    >
-                        <i class="bi bi-pencil"></i>
-                    </a>
+                        <a
+                            class="table-action"
+                            href="{% url 'atualizar_alimento' alimento.id %}"
+                            aria-label="Editar {{ alimento.nome }}"
+                        >
+                            <i class="bi bi-pencil"></i>
+                        </a>
 
-                </td>
+                    </td>
+                {% endif %}
 
             </tr>
 
@@ -144,7 +150,7 @@
 
             <tr>
 
-                <td colspan="6" class="empty-state">
+                <td colspan="{% if not request.user.is_superuser and not request.user.is_staff %}6{% else %}5{% endif %}" class="empty-state">
 
                     <i class="bi bi-inbox"></i>
 
@@ -153,7 +159,11 @@
                     </strong>
 
                     <span>
-                        Cadastre um item ou ajuste sua busca.
+                        {% if not request.user.is_superuser and not request.user.is_staff %}
+                            Cadastre um item ou ajuste sua busca.
+                        {% else %}
+                            Nenhum item cadastrado no estoque no momento.
+                        {% endif %}
                     </span>
 
                 </td>

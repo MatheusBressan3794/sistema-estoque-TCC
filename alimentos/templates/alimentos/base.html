@@ -27,16 +27,16 @@
 
     <div class="app-layout" id="appLayout">
 
-        <!-- 1. Menu Mobile (Aparece apenas em telemóveis/tablets pequenos) -->
+        <!-- 1. Menu Mobile -->
         <div class="mobile-topbar d-lg-none d-flex align-items-center justify-content-between px-3 py-2 border-bottom bg-white">
             <button id="sidebarToggle" class="btn btn-outline-secondary btn-sm border-0">
                 <i class="bi bi-list fs-4"></i>
             </button>
             <span class="fw-bold" style="font-family: 'Space Grotesk', sans-serif; color: #f26b38;">Stock Guardians</span>
-            <div style="width: 40px;"></div> <!-- Espaçador para centralizar o título -->
+            <div style="width: 40px;"></div>
         </div>
 
-        <!-- 2. Sidebar Lateral -->
+        <!-- 2. Sidebar Lateral (os links do menu ficam dentro deste arquivo) -->
         {% include 'alimentos/partials/sidebar.html' %}
 
         <!-- 3. Conteúdo Principal -->
@@ -70,17 +70,15 @@
 
     {% endblock %}
 
-    <!-- Script para gerir a abertura do menu mobile e modo noturno -->
     <script src="{% static 'alimentos/js/app.js' %}"></script>
 
     <script>
-        // Lógica simples para alternar a sidebar no mobile caso ainda não esteja no app.js
         const toggleBtn = document.getElementById('sidebarToggle');
         const appLayout = document.getElementById('appLayout');
 
         if (toggleBtn && appLayout) {
             toggleBtn.addEventListener('click', () => {
-                appLayout.classList.toggle('sidebar-expanded'); // Ou a classe que usa no seu CSS para mostrar o menu
+                appLayout.classList.toggle('sidebar-expanded');
             });
         }
     </script>

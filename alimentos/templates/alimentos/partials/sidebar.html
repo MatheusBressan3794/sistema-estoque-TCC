@@ -10,19 +10,31 @@
     <div class="sidebar-label">Navegação</div>
     <nav class="sidebar-nav" aria-label="Navegação principal">
         
-        <!-- Visão geral, Estoque e Movimentação aparecem apenas para usuários comuns / operadores com perfil de escola -->
-        {% if not request.user.is_superuser and not request.user.is_staff or request.user.perfil %}
-            <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><i class="bi bi-grid-1x2-fill"></i> Visão geral</a>
-
-            <a href="{% url 'listar_alimentos' %}" class="nav-link {% if request.resolver_match.url_name == 'listar_alimentos' %}active{% endif %}"><i class="bi bi-boxes"></i> Estoque</a>
-
-            <a href="{% url 'movimentacao_estoque' %}" class="nav-link {% if request.resolver_match.url_name == 'movimentacao_estoque' %}active{% endif %}"><i class="bi bi-arrow-left-right"></i> Movimentação</a>
+        <!-- Visão geral (apenas para Cozinheira / usuários comuns) -->
+        {% if not request.user.is_superuser and not request.user.is_staff %}
+            <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="bi bi-grid-1x2-fill"></i> Visão geral
+            </a>
         {% endif %}
 
-        <!-- Relatórios (visível para todos os perfis autorizados) -->
-        <a href="{% url 'relatorios' %}" class="nav-link {% if request.resolver_match.url_name == 'relatorios' %}active{% endif %}"><i class="bi bi-bar-chart-line"></i> Relatórios</a>
+        <!-- Estoque (visível para todos, incluindo Admin) -->
+        <a href="{% url 'listar_alimentos' %}" class="nav-link {% if request.resolver_match.url_name == 'listar_alimentos' %}active{% endif %}">
+            <i class="bi bi-boxes"></i> Estoque
+        </a>
 
-        <!-- Gerenciar Usuários (visível exclusivamente para administradores / staff) -->
+        <!-- Movimentação (apenas para Cozinheira / usuários comuns) -->
+        {% if not request.user.is_superuser and not request.user.is_staff %}
+            <a href="{% url 'movimentacao_estoque' %}" class="nav-link {% if request.resolver_match.url_name == 'movimentacao_estoque' %}active{% endif %}">
+                <i class="bi bi-arrow-left-right"></i> Movimentação
+            </a>
+        {% endif %}
+
+        <!-- Relatórios (visível para todos) -->
+        <a href="{% url 'relatorios' %}" class="nav-link {% if request.resolver_match.url_name == 'relatorios' %}active{% endif %}">
+            <i class="bi bi-bar-chart-line"></i> Relatórios
+        </a>
+
+        <!-- Gerenciar Usuários (exclusivo para administradores / staff) -->
         {% if request.user.is_superuser or request.user.is_staff %}
             <a href="{% url 'aprovar_contas' %}" class="nav-link {% if request.resolver_match.url_name == 'aprovar_contas' %}active{% endif %}">
                 <i class="bi bi-people-fill"></i> Gerenciar Usuários

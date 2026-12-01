@@ -70,7 +70,7 @@ def dashboard(request):
         Q(total_estoque__lte=F('estoque_minimo_calc'))
     )
 
-    hoje = date.today()
+    hoje = timezone.localdate()
     limite_vencimento = hoje + timedelta(days=15)
 
     lotes_proximos_vencimento = Lote.objects.filter(
@@ -79,10 +79,17 @@ def dashboard(request):
         quantidade_atual__gt=0
     ).order_by('data_validade')
 
+    pendentes_count = 0
+    if is_coordenadora(request.user):
+        pendentes_count = User.objects.filter(
+            is_active=False, is_superuser=False, perfil__email_verificado=True
+        ).count()
+
     context = {
         'alimentos_faltantes': alimentos_faltantes,
         'lotes_proximos_vencimento': lotes_proximos_vencimento,
         'hoje': hoje,
+        'pendentes_count': pendentes_count,
     }
     return render(request, 'alimentos/dashboard.html', context)
 
@@ -318,7 +325,7 @@ def login_view(request):
             user = form.get_user()
             auth_login(request, user)
             if is_coordenadora(user):
-                return redirect('aprovar_contas')
+                return redirect('listar_alimentos')
             return redirect('dashboard')
         else:
             messages.error(request, 'Usuário ou senha incorretos.')
@@ -326,7 +333,7 @@ def login_view(request):
         form = AuthenticationForm()
 
     return render(request, 'alimentos/login.html', {'form': form})
-
+    
 
 # --- MOVIMENTAÇÃO DE ESTOQUE ---
 @login_required
@@ -353,7 +360,7 @@ def movimentacao_estoque(request):
                 with transaction.atomic():
                     lote = Lote.objects.select_for_update().get(pk=lote_selecionado.pk)
 
-                    if lote.data_validade < date.today():
+                    if lote.data_validade < timezone.localdate():
                         messages.error(
                             request,
                             f'O lote {lote.numero_lote} venceu em {lote.data_validade.strftime("%d/%m/%Y")} e não pode ser baixado para consumo.'
