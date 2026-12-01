@@ -81,6 +81,12 @@ class Lote(models.Model):
     )
     data_validade = models.DateField()
 
+    @property
+    def quantidade_embalagens(self):
+        if self.alimento.quantidade_embalagem and self.alimento.quantidade_embalagem > 0:
+            return int(self.quantidade_atual // self.alimento.quantidade_embalagem)
+        return 0
+
     def __str__(self):
         return f"{self.alimento.nome} - Lote {self.numero_lote}"
 
